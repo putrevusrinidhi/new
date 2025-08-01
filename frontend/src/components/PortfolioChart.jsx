@@ -12,9 +12,10 @@ export default function PortfolioChart({ items }) {
     );
   }
 
-  // Group by stock ticker and sum volumes
-  const dataByStock = items.reduce((acc, curr) => {
-    acc[curr.stockTicker] = (acc[curr.stockTicker] || 0) + curr.volume;
+  // Filter and validate data, then group by name and sum quantities
+  const validItems = items.filter(item => item.name && !isNaN(item.quantity));
+  const dataByStock = validItems.reduce((acc, curr) => {
+    acc[curr.name] = (acc[curr.name] || 0) + curr.quantity;
     return acc;
   }, {});
 

@@ -3,8 +3,10 @@ import { portfolioAPI } from '../api';
 
 export default function AddItemForm({ onAdd, onError }) {
   const [form, setForm] = useState({
-    stockTicker: '',
-    volume: ''
+    name: '',
+    type: '',
+    quantity: '',
+    purchasePrice: ''
   });
   const [loading, setLoading] = useState(false);
 
@@ -12,7 +14,7 @@ export default function AddItemForm({ onAdd, onError }) {
     const { name, value } = e.target;
     setForm(prev => ({
       ...prev,
-      [name]: name === 'volume' ? parseFloat(value) || '' : value.toUpperCase()
+      [name]: (name === 'quantity' || name === 'purchasePrice') ? value : value
     }));
   };
 
@@ -20,24 +22,32 @@ export default function AddItemForm({ onAdd, onError }) {
     e.preventDefault();
     
     // Basic validation
-    if (!form.stockTicker || !form.volume) {
+    if (!form.name || !form.type || !form.quantity || !form.purchasePrice) {
       onError('Please fill in all fields');
       return;
     }
 
-    if (form.volume <= 0) {
-      onError('Volume must be greater than 0');
+    if (parseFloat(form.quantity) <= 0) {
+      onError('Quantity must be greater than 0');
+      return;
+    }
+
+    if (parseFloat(form.purchasePrice) <= 0) {
+      onError('Price must be greater than 0');
       return;
     }
 
     setLoading(true);
     try {
       await portfolioAPI.create({
-        stockTicker: form.stockTicker.toUpperCase(),
-        volume: parseFloat(form.volume)
+        name: form.name.trim(),
+        type: form.type.toLowerCase(),
+        quantity: parseFloat(form.quantity),
+        purchasePrice: parseFloat(form.purchasePrice),
+        purchaseDate: new Date().toISOString()
       });
       
-      setForm({ stockTicker: '', volume: '' });
+      setForm({ name: '', type: '', quantity: '', purchasePrice: '' });
       onAdd(); // Refresh the portfolio list
     } catch (error) {
       const errorMessage = error.response?.data?.error || 'Failed to add portfolio item';
@@ -54,35 +64,77 @@ export default function AddItemForm({ onAdd, onError }) {
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="stockTicker" className="block text-sm font-medium text-gray-700 mb-1">
-              Stock Ticker *
+            <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
+              Asset Name *
             </label>
             <input
-              id="stockTicker"
-              name="stockTicker"
+              id="name"
+              name="name"
               type="text"
-              value={form.stockTicker}
+              value={form.name}
               onChange={handleChange}
-              placeholder="e.g., AAPL, GOOGL"
+              placeholder="e.g., Bitcoin, Apple Inc."
               className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               required
               disabled={loading}
             />
           </div>
-          
+
           <div>
-            <label htmlFor="volume" className="block text-sm font-medium text-gray-700 mb-1">
-              Volume (Shares) *
+            <label htmlFor="type" className="block text-sm font-medium text-gray-700 mb-1">
+              Type *
+            </label>
+            <select
+              id="type"
+              name="type"
+              value={form.type}
+              onChange={handleChange}
+              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              required
+              disabled={loading}
+            >
+              <option value="">Select a type</option>
+              <option value="stock">Stock</option>
+              <option value="bond">Bond</option>
+              <option value="crypto">Crypto</option>
+              <option value="etf">ETF</option>
+              <option value="real_estate">Real Estate</option>
+              <option value="mutual_fund">Mutual Fund</option>
+            </select>
+          </div>
+
+          <div>
+            <label htmlFor="quantity" className="block text-sm font-medium text-gray-700 mb-1">
+              Quantity *
             </label>
             <input
-              id="volume"
-              name="volume"
+              id="quantity"
+              name="quantity"
               type="number"
-              value={form.volume}
+              value={form.quantity}
               onChange={handleChange}
               placeholder="e.g., 100"
               min="0"
               step="1"
+              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              required
+              disabled={loading}
+            />
+          </div>
+
+          <div>
+            <label htmlFor="purchasePrice" className="block text-sm font-medium text-gray-700 mb-1">
+              Purchase Price ($) *
+            </label>
+            <input
+              id="purchasePrice"
+              name="purchasePrice"
+              type="number"
+              value={form.purchasePrice}
+              onChange={handleChange}
+              placeholder="e.g., 1000"
+              min="0"
+              step="0.01"
               className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               required
               disabled={loading}

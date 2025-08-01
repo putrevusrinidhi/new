@@ -10,8 +10,11 @@ const collectionName = 'portfolioItems';
 
 // Validation schema for portfolio items
 const portfolioItemSchema = Joi.object({
-  stockTicker: Joi.string().pattern(/^[A-Z0-9]{1,10}$/).required(),
-  volume: Joi.number().min(0).required()
+  name: Joi.string().min(1).max(100).required(),
+  type: Joi.string().valid('stock', 'bond', 'crypto', 'mutual_fund', 'etf', 'real_estate', 'commodity').required(),
+  quantity: Joi.number().min(0).required(),
+  purchasePrice: Joi.number().min(0).required(),
+  purchaseDate: Joi.date().required()
 });
 
 // GET /api/v1/portfolio - Get all portfolio items
@@ -76,33 +79,43 @@ router.get('/:id', async (req, res) => {
 // POST /api/v1/portfolio - Create new portfolio item
 router.post('/', async (req, res) => {
   try {
+    console.log('📦 Received payload:', req.body);
+    
     // Validate request body
     const { error, value } = portfolioItemSchema.validate(req.body);
     if (error) {
+      console.log('❌ Joi validation failed:', error.details[0].message);
       return res.status(400).json({
         success: false,
         error: error.details[0].message
       });
     }
     
+    console.log('✅ Joi validation passed. Clean data:', value);
+    
     const db = client.db(dbName);
     const collection = db.collection(collectionName);
     
-    // Check if stock ticker already exists
-    const existingItem = await collection.findOne({ stockTicker: value.stockTicker });
-    if (existingItem) {
-      return res.status(409).json({
-        success: false,
-        error: 'Portfolio item with this stock ticker already exists'
-      });
-    }
+    // Note: Allow duplicate names as users might have multiple positions
     
-    // Create new portfolio item
+    // Create new portfolio item with explicit type conversion
     const newItem = {
-      ...value,
+      name: String(value.name).trim(),
+      type: String(value.type),
+      quantity: Number(value.quantity),
+      purchasePrice: Number(value.purchasePrice),
+      purchaseDate: new Date(value.purchaseDate),
       createdAt: new Date(),
       updatedAt: new Date()
     };
+    
+    console.log('💾 Final item to insert with correct types:', newItem);
+    console.log('📊 Type check:');
+    console.log('  - name:', typeof newItem.name, '→', newItem.name);
+    console.log('  - type:', typeof newItem.type, '→', newItem.type);
+    console.log('  - quantity:', typeof newItem.quantity, '→', newItem.quantity);
+    console.log('  - purchasePrice:', typeof newItem.purchasePrice, '→', newItem.purchasePrice);
+    console.log('  - purchaseDate:', typeof newItem.purchaseDate, '→', newItem.purchaseDate);
     
     const result = await collection.insertOne(newItem);
     const createdItem = await collection.findOne({ _id: result.insertedId });
