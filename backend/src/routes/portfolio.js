@@ -5,7 +5,7 @@ const Joi = require('joi');
 const { client } = require('../database/connection');
 
 const router = express.Router();
-const dbName = 'portfolioManagement';
+const dbName = process.env.MONGODB_DB_NAME || 'portfolioManagement';
 const collectionName = 'portfolioItems';
 
 // Validation schema for portfolio items

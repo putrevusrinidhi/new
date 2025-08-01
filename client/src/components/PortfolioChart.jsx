@@ -1,5 +1,5 @@
 import React from 'react';
-import { Bar } from 'react-chartjs-2';
+import { Bar, Pie } from 'react-chartjs-2';
 import '../chartSetup';
 
 const PortfolioChart = ({ items }) => {
@@ -11,32 +11,26 @@ const PortfolioChart = ({ items }) => {
 
     const labels = Object.keys(assetsByType);
     const data = Object.values(assetsByType);
+    
+    // HSBC color palette
+    const hsbcColors = [
+      '#db0011', '#7e0068', '#f3f3f3', '#555555',
+      '#ee1c25', '#a7a9ac', '#58595b', '#242424',
+      '#8b8c8e', '#e6e7e8', '#c1c2c3', '#fff'
+    ];
 
     return {
       labels,
       datasets: [
         {
           label: 'Portfolio Value by Asset Type',
-          backgroundColor: [
-            'rgba(54, 162, 235, 0.6)',
-            'rgba(75, 192, 192, 0.6)',
-            'rgba(255, 206, 86, 0.6)',
-            'rgba(231, 233, 237, 0.6)',
-            'rgba(255, 159, 64, 0.6)',
-            'rgba(153, 102, 255, 0.6)',
-            'rgba(201, 203, 207, 0.6)'
-          ],
-          borderColor: [
-            'rgba(54, 162, 235, 1)',
-            'rgba(75, 192, 192, 1)',
-            'rgba(255, 206, 86, 1)',
-            'rgba(231, 233, 237, 1)',
-            'rgba(255, 159, 64, 1)',
-            'rgba(153, 102, 255, 1)',
-            'rgba(201, 203, 207, 1)'
-          ],
+          backgroundColor: hsbcColors,
+          borderColor: hsbcColors.map(color => color + 'FF'),
           borderWidth: 1,
-          data: data
+          data: data,
+          hoverBackgroundColor: hsbcColors.map(color => color + 'CC'),
+          hoverBorderColor: hsbcColors.map(color => color + 'FF'),
+          hoverBorderWidth: 1
         }
       ]
     };
@@ -44,11 +38,11 @@ const PortfolioChart = ({ items }) => {
 
   if (!items || items.length === 0) {
     return (
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-        <h2 className="text-lg font-medium text-gray-900 mb-4">Portfolio Distribution</h2>
-        <div className="text-center py-12 text-gray-400">
-          <div className="w-12 h-12 mx-auto mb-4 bg-gray-100 rounded-full flex items-center justify-center">
-            <svg className="w-6 h-6 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+      <div className="bg-white rounded-lg shadow-md p-6">
+        <h2 className="text-xl font-semibold text-black mb-4">Portfolio Distribution</h2>
+        <div className="text-center py-12 text-gray-500">
+          <div className="w-12 h-12 mx-auto mb-4 bg-gray-200 rounded-full flex items-center justify-center">
+            <svg className="w-6 h-6 text-gray-500" fill="currentColor" viewBox="0 0 20 20">
               <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z" />
             </svg>
           </div>
@@ -59,9 +53,32 @@ const PortfolioChart = ({ items }) => {
     );
   }
 
+
+  const assetsByType = items.reduce((acc, item) => {
+    acc[item.type] = acc[item.type] ? acc[item.type] + item.quantity * item.purchasePrice : item.quantity * item.purchasePrice;
+    return acc;
+  }, {});
+
+  const hsbcColorsForPie = [
+    '#db0011', '#7e0068', '#555555', '#ee1c25',
+    '#a7a9ac', '#58595b', '#242424', '#8b8c8e',
+    '#e6e7e8', '#c1c2c3'
+  ];
+
+  const pieData = {
+    labels: Object.keys(assetsByType),
+    datasets: [
+      {
+        data: Object.values(assetsByType),
+        backgroundColor: hsbcColorsForPie,
+        hoverBackgroundColor: hsbcColorsForPie.map(color => color + 'CC')
+      }
+    ]
+  };
+
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-      <h2 className="text-lg font-medium text-gray-900 mb-4">Portfolio Distribution</h2>
+    <div className="bg-white rounded-lg shadow-md p-6">
+      <h2 className="text-xl font-semibold text-black mb-4">Portfolio Distribution</h2>
       <div className="h-80">
         <Bar data={getDataForChart()}
              options={{
@@ -75,16 +92,16 @@ const PortfolioChart = ({ items }) => {
                      usePointStyle: true,
                      padding: 16,
                      font: {
-                       size: 11
+                       size: 13
                      },
-                     color: '#6B7280'
+                     color: '#000'
                    }
                  },
                  tooltip: {
-                   backgroundColor: '#374151',
-                   titleColor: '#F9FAFB',
-                   bodyColor: '#F9FAFB',
-                   borderColor: '#6B7280',
+                   backgroundColor: '#000',
+                   titleColor: '#fff',
+                   bodyColor: '#fff',
+                   borderColor: '#444',
                    borderWidth: 1,
                    cornerRadius: 6,
                    callbacks: {
@@ -98,17 +115,17 @@ const PortfolioChart = ({ items }) => {
                  y: {
                    beginAtZero: true,
                    grid: {
-                     color: '#F3F4F6',
-                     borderColor: '#E5E7EB'
+                     color: '#e5e7eb',
+                     borderColor: '#9ca3af'
                    },
                    ticks: {
                      callback: function(value) {
                        return '$' + value.toLocaleString();
                      },
                      font: {
-                       size: 10
+                       size: 12
                      },
-                     color: '#6B7280'
+                     color: '#000'
                    }
                  },
                  x: {
@@ -117,14 +134,48 @@ const PortfolioChart = ({ items }) => {
                    },
                    ticks: {
                      font: {
-                       size: 10
+                       size: 12
                      },
-                     color: '#6B7280'
+                     color: '#000'
                    }
                  }
                }
              }}
         />
+      </div>
+      <div className="mt-6 h-64">
+        <Pie data={pieData} options={{
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: true,
+              position: 'right',
+              labels: {
+                font: {
+                  size: 13
+                },
+                color: '#000',
+                padding: 12
+              }
+            },
+            tooltip: {
+              backgroundColor: '#000',
+              titleColor: '#fff',
+              bodyColor: '#fff',
+              borderColor: '#444',
+              borderWidth: 1,
+              cornerRadius: 6,
+              callbacks: {
+                label: function(context) {
+                  const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                  const percentage = ((context.parsed * 100) / total).toFixed(1);
+                  return `${context.label}: $${context.parsed.toLocaleString()} (${percentage}%)`;
+                }
+              }
+            }
+          }
+        }}/>
       </div>
     </div>
   );

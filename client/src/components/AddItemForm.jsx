@@ -25,7 +25,8 @@ const AddItemForm = ({ onItemAdded }) => {
   };
 
   const validateForm = () => {
-    const today = new Date().toISOString().split('T')[0];
+    const today = new Date();
+    const todayString = today.toISOString().split('T')[0];
     const errors = [];
     const fieldErrorsObj = {};
     
@@ -39,19 +40,13 @@ const AddItemForm = ({ onItemAdded }) => {
     const quantity = parseFloat(formData.quantity);
     const price = parseFloat(formData.purchasePrice);
     
-    if (quantity <= 0 || price <= 0) {
-      errors.push('Quantity and Purchase Price must be greater than 0');
-      if (quantity <= 0) fieldErrorsObj.quantity = true;
-      if (price <= 0) fieldErrorsObj.purchasePrice = true;
-    }
-    
-    if (isNaN(quantity)) {
-      errors.push('Quantity must be a valid number');
+    if (isNaN(quantity) || quantity <= 0) {
+      errors.push('Quantity must be a valid number greater than 0');
       fieldErrorsObj.quantity = true;
     }
     
-    if (isNaN(price)) {
-      errors.push('Purchase Price must be a valid number');
+    if (isNaN(price) || price <= 0) {
+      errors.push('Purchase Price must be a valid number greater than 0');
       fieldErrorsObj.purchasePrice = true;
     }
     
@@ -59,9 +54,14 @@ const AddItemForm = ({ onItemAdded }) => {
     if (!formData.purchaseDate) {
       errors.push('Purchase date is required');
       fieldErrorsObj.purchaseDate = true;
-    } else if (formData.purchaseDate > today) {
-      errors.push('Purchase date cannot be in the future');
-      fieldErrorsObj.purchaseDate = true;
+    } else {
+      const purchaseDate = new Date(formData.purchaseDate + 'T00:00:00');
+      const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      
+      if (purchaseDate > todayStart) {
+        errors.push('Purchase date cannot be in the future');
+        fieldErrorsObj.purchaseDate = true;
+      }
     }
     
     setFieldErrors(fieldErrorsObj);
@@ -134,15 +134,15 @@ const AddItemForm = ({ onItemAdded }) => {
                      parseFloat(formData.purchasePrice) > 0;
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+    <div className="hsbc-card p-6">
       <div className="mb-6">
-        <h2 className="text-lg font-medium text-gray-900 mb-1 flex items-center">
-          <svg className="w-5 h-5 mr-2 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+        <h2 className="banking-heading hsbc-text-primary flex items-center">
+          <svg className="icon-md mr-2" fill="currentColor" viewBox="0 0 20 20" style={{color: '#db0011'}}>
             <path fillRule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clipRule="evenodd" />
           </svg>
           Add New Portfolio Item
         </h2>
-        <p className="text-sm text-gray-500">
+        <p className="banking-caption text-gray-600">
           Fill in the details to add a new investment to your portfolio
         </p>
       </div>

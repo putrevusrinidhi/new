@@ -28,17 +28,32 @@ const App = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <header className="bg-white shadow-sm border-b border-gray-200">
+    <div className="min-h-screen bg-gray-50 font-banking">
+      {/* HSBC Header */}
+      <header className="hsbc-header">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="text-center">
-            <h1 className="text-3xl font-bold text-gray-900 mb-2">
-              Portfolio Tracker Dashboard
-            </h1>
-            <p className="text-gray-600">
-              Manage and track your investment portfolio
-            </p>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-4">
+              <div className="w-12 h-12 bg-red-600 rounded-lg flex items-center justify-center" style={{backgroundColor: '#db0011'}}>
+                <svg className="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                </svg>
+              </div>
+              <div>
+                <h1 className="banking-heading hsbc-text-primary mb-1">
+                  Portfolio Management
+                </h1>
+                <p className="banking-caption text-gray-600">
+                  Professional Investment Tracking & Analytics
+                </p>
+              </div>
+            </div>
+            <div className="hidden md:flex items-center space-x-4">
+              <div className="text-right">
+                <p className="banking-caption text-gray-500">Last Updated</p>
+                <p className="banking-body font-medium">{new Date().toLocaleDateString()}</p>
+              </div>
+            </div>
           </div>
         </div>
       </header>

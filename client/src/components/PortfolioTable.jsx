@@ -1,6 +1,50 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { portfolioAPI } from '../api';
+import { toast } from 'react-toastify';
 
-const PortfolioTable = ({ items = [] }) => {
+const PortfolioTable = ({ items = [], onItemDeleted }) => {
+  const [editingId, setEditingId] = useState(null);
+  const [editData, setEditData] = useState({});
+  const [loading, setLoading] = useState(false);
+
+  const handleEdit = (item) => {
+    setEditingId(item._id);
+    setEditData({
+      name: item.name,
+      quantity: item.quantity,
+      purchasePrice: item.purchasePrice
+    });
+  };
+
+  const handleSave = async (id) => {
+    setLoading(true);
+    try {
+      await portfolioAPI.updateItem(id, editData);
+      toast.success('Item updated successfully!');
+      setEditingId(null);
+      setEditData({});
+      if (onItemDeleted) onItemDeleted();
+    } catch (error) {
+      toast.error('Failed to update item');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleDelete = async (id) => {
+    if (window.confirm('Are you sure you want to delete this item?')) {
+      setLoading(true);
+      try {
+        await portfolioAPI.deleteItem(id);
+        toast.success('Item deleted successfully!');
+        if (onItemDeleted) onItemDeleted();
+      } catch (error) {
+        toast.error('Failed to delete item');
+      } finally {
+        setLoading(false);
+      }
+    }
+  };
   // Calculate total portfolio value
   const totalPortfolioValue = items.reduce((sum, item) => {
     return sum + (item.quantity * item.purchasePrice);
@@ -108,85 +152,178 @@ const PortfolioTable = ({ items = [] }) => {
 
   return (
     <div className="space-y-6">
-      {/* Portfolio Overview Cards */}
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-        <h2 className="text-lg font-medium text-gray-900 mb-4">Portfolio Overview</h2>
+      {/* Portfolio Overview Cards - HSBC Style */}
+      <div className="hsbc-card p-6">
+        <h2 className="banking-heading hsbc-text-primary">Portfolio Overview</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {summaryCards.map((card, index) => (
-            <div key={index} className="bg-gray-50 rounded-lg p-4">
+            <div key={index} className="hsbc-card p-4 hover:shadow-md transition-shadow duration-200">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-gray-600">{card.title}</p>
-                  <p className="text-2xl font-semibold text-gray-900 mt-1">{card.value}</p>
+                  <p className="banking-caption text-gray-600 mb-1">{card.title}</p>
+                  <p className="currency-large hsbc-text-primary">{card.value}</p>
                 </div>
-                <div className="flex-shrink-0">
+                <div className="icon-lg text-gray-400">
                   {card.icon}
                 </div>
+              </div>
+              <div className="mt-3 h-2 bg-gray-100 rounded-full overflow-hidden">
+                <div 
+                  className="h-full bg-red-600 rounded-full transition-all duration-300" 
+                  style={{width: `${70 + index * 10}%`}}
+                ></div>
               </div>
             </div>
           ))}
         </div>
       </div>
 
-      {/* Portfolio Table */}
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
-        <div className="px-6 py-4 border-b border-gray-200">
-          <h2 className="text-lg font-medium text-gray-900">Portfolio Holdings</h2>
+      {/* Portfolio Holdings Table - HSBC Professional Style */}
+      <div className="hsbc-card">
+        <div className="p-6 border-b border-gray-200">
+          <h2 className="banking-heading">Portfolio Holdings</h2>
+          <p className="banking-caption">Manage your investment portfolio</p>
         </div>
+        
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-gray-50">
+          <table className="banking-table">
+            <thead>
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Asset Name
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Type
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Quantity
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Purchase Price
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Purchase Date
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Total Value
-                </th>
+                <th className="banking-table th">Asset</th>
+                <th className="banking-table th">Type</th>
+                <th className="banking-table th">Quantity</th>
+                <th className="banking-table th">Price</th>
+                <th className="banking-table th">Total Value</th>
+                <th className="banking-table th">Purchase Date</th>
+                <th className="banking-table th">Actions</th>
               </tr>
             </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
+            <tbody>
               {items.map((item, index) => {
                 const totalValue = item.quantity * item.purchasePrice;
+                const isEditing = editingId === item._id;
+                
                 return (
-                  <tr key={item._id || item.id || index} className={index % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
-                      {item.name || item.assetName || 'N/A'}
+                  <tr key={item._id || index} className="banking-table tr">
+                    <td className="banking-table td">
+                      <div className="flex items-center space-x-3">
+                        <div className="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center">
+                          <span className="text-sm">
+                            {item.type === 'stock' && '📈'}
+                            {item.type === 'bond' && '🏛️'}
+                            {item.type === 'crypto' && '₿'}
+                            {item.type === 'mutual_fund' && '📊'}
+                            {item.type === 'etf' && '🎯'}
+                            {item.type === 'real_estate' && '🏠'}
+                            {item.type === 'commodity' && '🥇'}
+                            {!['stock', 'bond', 'crypto', 'mutual_fund', 'etf', 'real_estate', 'commodity'].includes(item.type) && '💼'}
+                          </span>
+                        </div>
+                        <div>
+                          {isEditing ? (
+                            <input
+                              type="text"
+                              className="hsbc-input text-sm p-1"
+                              value={editData.name}
+                              onChange={(e) => setEditData({ ...editData, name: e.target.value })}
+                            />
+                          ) : (
+                            <div>
+                              <p className="banking-body font-semibold">{item.name || 'Unknown Asset'}</p>
+                            </div>
+                          )}
+                        </div>
+                      </div>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <span className="inline-flex px-2 py-1 text-xs font-semibold rounded bg-blue-100 text-blue-800">
+                    
+                    <td className="banking-table td">
+                      <span className="status-neutral">
                         {(item.type || 'N/A').replace('_', ' ').toUpperCase()}
                       </span>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
-                      {item.quantity || 'N/A'}
+                    
+                    <td className="banking-table td">
+                      {isEditing ? (
+                        <input
+                          type="number"
+                          className="hsbc-input text-sm p-1 w-20"
+                          value={editData.quantity}
+                          onChange={(e) => setEditData({ ...editData, quantity: e.target.value })}
+                        />
+                      ) : (
+                        <span className="banking-body font-medium">{item.quantity}</span>
+                      )}
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
-                      ${(item.purchasePrice || 0).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}
+                    
+                    <td className="banking-table td">
+                      {isEditing ? (
+                        <input
+                          type="number"
+                          className="hsbc-input text-sm p-1 w-24"
+                          value={editData.purchasePrice}
+                          onChange={(e) => setEditData({ ...editData, purchasePrice: e.target.value })}
+                        />
+                      ) : (
+                        <span className="currency-amount">
+                          ${(item.purchasePrice || 0).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}
+                        </span>
+                      )}
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
-                      {item.purchaseDate ? new Date(item.purchaseDate).toLocaleDateString() : 'N/A'}
+                    
+                    <td className="banking-table td">
+                      <span className="currency-amount hsbc-text-primary font-semibold">
+                        ${totalValue.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}
+                      </span>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm font-semibold text-green-600">
-                      ${totalValue.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}
+                    
+                    <td className="banking-table td">
+                      <span className="banking-caption">
+                        {item.purchaseDate ? new Date(item.purchaseDate).toLocaleDateString() : 'N/A'}
+                      </span>
+                    </td>
+                    
+                    <td className="banking-table td">
+                      <div className="flex items-center space-x-2">
+                        {isEditing ? (
+                          <button
+                            onClick={() => handleSave(item._id)}
+                            className="hsbc-button hsbc-button-primary text-xs px-2 py-1"
+                            disabled={loading}
+                          >
+                            {loading ? 'Saving...' : 'Save'}
+                          </button>
+                        ) : (
+                          <button
+                            onClick={() => handleEdit(item)}
+                            className="hsbc-button hsbc-button-secondary text-xs px-2 py-1"
+                          >
+                            Edit
+                          </button>
+                        )}
+                        <button
+                          onClick={() => handleDelete(item._id)}
+                          className="hsbc-button bg-red-50 text-red-600 hover:bg-red-100 text-xs px-2 py-1"
+                          disabled={loading}
+                        >
+                          Delete
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 );
               })}
             </tbody>
           </table>
+        </div>
+        
+        {/* Add New Investment Button */}
+        <div className="p-6 border-t border-gray-200 bg-gray-50">
+          <button className="hsbc-button hsbc-button-primary">
+            <svg className="icon-sm mr-2" fill="currentColor" viewBox="0 0 20 20">
+              <path fillRule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clipRule="evenodd" />
+            </svg>
+            Add New Investment
+          </button>
         </div>
       </div>
     </div>

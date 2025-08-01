@@ -8,7 +8,7 @@ require('dotenv').config();
 const { connectToDatabase, closeConnection } = require('./database/connection');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 5001;
 
 // Security middleware
 app.use(helmet());

@@ -6,6 +6,11 @@ import {
   Title,
   Tooltip,
   Legend,
+  ArcElement,
+  PointElement,
+  LineElement,
+  RadialLinearScale,
+  Filler
 } from 'chart.js';
 
 ChartJS.register(
@@ -14,5 +19,10 @@ ChartJS.register(
   BarElement,
   Title,
   Tooltip,
-  Legend
+  Legend,
+  ArcElement,
+  PointElement,
+  LineElement,
+  RadialLinearScale,
+  Filler
 );
