@@ -1,11 +1,18 @@
-import React, { useState, useEffect } from 'react';
-import { Line, Doughnut, Bar, Radar, PolarArea } from 'react-chartjs-2';
+import React, { useState, useEffect, useMemo } from 'react';
+import { Line, Doughnut, Bar, Radar, PolarArea, Scatter } from 'react-chartjs-2';
 
 const FuturisticDashboard = ({ portfolioItems }) => {
   const [activeMetric, setActiveMetric] = useState('overview');
   const [animationClass, setAnimationClass] = useState('');
   const [currentTime, setCurrentTime] = useState(new Date());
   const [marketStatus, setMarketStatus] = useState('LIVE');
+  const [selectedTimeframe, setSelectedTimeframe] = useState('6M');
+  const [notifications, setNotifications] = useState([
+    { id: 1, type: 'success', message: 'Portfolio up 5.2% today', time: '2m ago' },
+    { id: 2, type: 'warning', message: 'High volatility detected in Tech sector', time: '15m ago' },
+    { id: 3, type: 'info', message: 'Dividend payment received: $450', time: '1h ago' }
+  ]);
+  const [showNotifications, setShowNotifications] = useState(false);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -339,13 +346,13 @@ const FuturisticDashboard = ({ portfolioItems }) => {
           </div>
         </div>
 
-        {/* Advanced Analytics */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {/* Enhanced Advanced Analytics */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Risk Assessment */}
-          <div className="bg-gray-800/40 backdrop-blur-sm rounded-xl p-6 border border-gray-700 hover:border-purple-500 transition-all duration-300">
-            <h3 className="text-xl font-semibold text-white mb-4">Risk Assessment</h3>
-            <div className="h-48 flex items-center justify-center">
-              <div className="w-44 h-44">
+          <div className="bg-gray-800/40 backdrop-blur-sm rounded-xl p-6 border border-gray-700 hover:border-purple-500 transition-all duration-300 transform hover:scale-102 hover:shadow-2xl hover:shadow-purple-500/20 group">
+            <h3 className="text-xl font-semibold text-white mb-5 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-purple-400 group-hover:to-pink-500 transition-all duration-300">Risk Assessment</h3>
+            <div className="h-56 flex items-center justify-center transition-all duration-300 group-hover:h-60">
+              <div className="w-48 h-48 transition-all duration-300 group-hover:w-52 group-hover:h-52">
                 <Radar data={riskData} options={{
                   ...chartOptions,
                   maintainAspectRatio: false,
@@ -360,10 +367,10 @@ const FuturisticDashboard = ({ portfolioItems }) => {
                       angleLines: { color: 'rgba(255, 255, 255, 0.1)' },
                       grid: { color: 'rgba(255, 255, 255, 0.1)' },
                       pointLabels: { 
-                        color: '#9ca3af',
-                        font: { size: 10 }
+                        color: '#d1d5db',
+                        font: { size: 11, weight: 'bold' }
                       },
-                      ticks: { color: '#9ca3af', backdropColor: 'transparent' }
+                      ticks: { color: '#9ca3af', backdropColor: 'transparent', font: { size: 10 } }
                     }
                   }
                 }} />
@@ -372,8 +379,8 @@ const FuturisticDashboard = ({ portfolioItems }) => {
           </div>
 
           {/* Market Insights */}
-          <div className="bg-gray-800/40 backdrop-blur-sm rounded-xl p-6 border border-gray-700 hover:border-purple-500 transition-all duration-300">
-            <h3 className="text-xl font-semibold text-white mb-4">Market Insights</h3>
+          <div className="bg-gray-800/40 backdrop-blur-sm rounded-xl p-6 border border-gray-700 hover:border-purple-500 transition-all duration-300 transform hover:scale-102 hover:shadow-2xl hover:shadow-purple-500/20 group">
+            <h3 className="text-xl font-semibold text-white mb-5 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-purple-400 group-hover:to-pink-500 transition-all duration-300">Market Insights</h3>
             <div className="space-y-4">
               {[
                 { label: 'Market Sentiment', value: 'Bullish', color: 'text-green-400' },
@@ -381,29 +388,29 @@ const FuturisticDashboard = ({ portfolioItems }) => {
                 { label: 'Correlation Risk', value: 'Medium', color: 'text-yellow-400' },
                 { label: 'Sector Rotation', value: 'Tech Heavy', color: 'text-red-400' }
               ].map((insight, index) => (
-                <div key={index} className="flex items-center justify-between p-3 bg-gray-700/50 rounded-lg">
-                  <span className="text-gray-300">{insight.label}</span>
-                  <span className={`font-semibold ${insight.color}`}>{insight.value}</span>
+                <div key={index} className="flex items-center justify-between p-4 bg-gray-700/50 rounded-lg hover:bg-gray-700/80 transition-colors duration-300 hover:shadow-md group-hover:transform group-hover:translate-x-1 group-hover:translate-y-0">
+                  <span className="text-gray-200 font-medium">{insight.label}</span>
+                  <span className={`font-semibold ${insight.color} text-base`}>{insight.value}</span>
                 </div>
               ))}
             </div>
           </div>
 
           {/* AI Recommendations */}
-          <div className="bg-gray-800/40 backdrop-blur-sm rounded-xl p-6 border border-gray-700 hover:border-purple-500 transition-all duration-300">
-            <h3 className="text-xl font-semibold text-white mb-4">AI Recommendations</h3>
-            <div className="space-y-3">
+          <div className="bg-gray-800/40 backdrop-blur-sm rounded-xl p-6 border border-gray-700 hover:border-purple-500 transition-all duration-300 transform hover:scale-102 hover:shadow-2xl hover:shadow-purple-500/20 group">
+            <h3 className="text-xl font-semibold text-white mb-5 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-purple-400 group-hover:to-pink-500 transition-all duration-300">AI Recommendations</h3>
+            <div className="space-y-4">
               {[
                 { type: 'BUY', asset: 'Tech ETF', confidence: '87%', color: 'text-green-400' },
                 { type: 'HOLD', asset: 'Gold', confidence: '73%', color: 'text-yellow-400' },
                 { type: 'SELL', asset: 'Oil Stocks', confidence: '91%', color: 'text-red-400' }
               ].map((rec, index) => (
-                <div key={index} className="p-3 bg-gray-700/50 rounded-lg">
+                <div key={index} className="p-4 bg-gray-700/50 rounded-lg hover:bg-gray-700/80 transition-all duration-300 hover:shadow-md group-hover:transform group-hover:translate-x-1 group-hover:translate-y-0">
                   <div className="flex items-center justify-between mb-2">
-                    <span className={`font-bold ${rec.color}`}>{rec.type}</span>
-                    <span className="text-gray-400 text-sm">{rec.confidence}</span>
+                    <span className={`font-bold text-base ${rec.color}`}>{rec.type}</span>
+                    <span className="text-gray-300 text-sm font-medium bg-gray-800/70 px-2 py-1 rounded-full">{rec.confidence}</span>
                   </div>
-                  <p className="text-gray-300">{rec.asset}</p>
+                  <p className="text-gray-200 font-medium">{rec.asset}</p>
                 </div>
               ))}
             </div>

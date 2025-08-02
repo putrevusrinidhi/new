@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { portfolioAPI } from '../api';
 import { toast } from 'react-toastify';
+import './EnhancedElements.css';
 
 const AddItemForm = ({ onItemAdded }) => {
   const [formData, setFormData] = useState({
@@ -134,26 +135,26 @@ const AddItemForm = ({ onItemAdded }) => {
                      parseFloat(formData.purchasePrice) > 0;
 
   return (
-    <div className="hsbc-card p-6">
+    <div className="enhanced-div p-6 shadow-lg hover:shadow-xl transition-all duration-300">
       <div className="mb-6">
-        <h2 className="banking-heading hsbc-text-primary flex items-center">
-          <svg className="icon-md mr-2" fill="currentColor" viewBox="0 0 20 20" style={{color: '#db0011'}}>
+        <h2 className="enhanced-h2 flex items-center text-2xl font-bold">
+          <svg className="icon-md mr-3" fill="currentColor" viewBox="0 0 20 20" style={{color: '#db0011'}}>
             <path fillRule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clipRule="evenodd" />
           </svg>
           Add New Portfolio Item
         </h2>
-        <p className="banking-caption text-gray-600">
+        <p className="text-gray-600 text-lg mt-2">
           Fill in the details to add a new investment to your portfolio
         </p>
       </div>
       
       {error && (
-        <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
+        <div className="bg-red-50 border-l-4 border-red-500 rounded-lg p-4 mb-6 shadow-sm">
           <div className="flex items-center">
-            <svg className="w-5 h-5 text-red-400 mr-2" fill="currentColor" viewBox="0 0 20 20">
+            <svg className="w-6 h-6 text-red-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
               <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
             </svg>
-            <p className="text-red-700 text-sm font-medium">{error}</p>
+            <p className="text-red-700 text-base font-medium">{error}</p>
           </div>
         </div>
       )}
@@ -174,8 +175,8 @@ const AddItemForm = ({ onItemAdded }) => {
             name="name"
             value={formData.name}
             onChange={handleChange}
-            className={`w-full px-3 py-2 border rounded-md shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors ${
-              fieldErrors.name ? 'border-red-300 bg-red-50' : 'border-gray-300'
+            className={`enhanced-input w-full ${
+              fieldErrors.name ? 'border-red-300 bg-red-50' : ''
             }`}
             placeholder="e.g., Apple Inc., Bitcoin"
           />
@@ -198,7 +199,7 @@ const AddItemForm = ({ onItemAdded }) => {
             name="type"
             value={formData.type}
             onChange={handleChange}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white transition-colors"
+            className="enhanced-select w-full"
           >
             {assetTypes.map(type => (
               <option key={type} value={type}>
@@ -224,8 +225,8 @@ const AddItemForm = ({ onItemAdded }) => {
             value={formData.quantity}
             onChange={handleChange}
             step="0.001"
-            className={`w-full px-3 py-2 border rounded-md shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors ${
-              fieldErrors.quantity ? 'border-red-300 bg-red-50' : 'border-gray-300'
+            className={`enhanced-input w-full ${
+              fieldErrors.quantity ? 'border-red-300 bg-red-50' : ''
             }`}
             placeholder="0.00"
           />
@@ -255,8 +256,8 @@ const AddItemForm = ({ onItemAdded }) => {
               value={formData.purchasePrice}
               onChange={handleChange}
               step="0.01"
-              className={`w-full pl-8 pr-3 py-2 border rounded-md shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors ${
-                fieldErrors.purchasePrice ? 'border-red-300 bg-red-50' : 'border-gray-300'
+              className={`enhanced-input w-full pl-8 ${
+                fieldErrors.purchasePrice ? 'border-red-300 bg-red-50' : ''
               }`}
               placeholder="0.00"
             />
@@ -281,8 +282,8 @@ const AddItemForm = ({ onItemAdded }) => {
             name="purchaseDate"
             value={formData.purchaseDate}
             onChange={handleChange}
-            className={`w-full px-3 py-2 border rounded-md shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors ${
-              fieldErrors.purchaseDate ? 'border-red-300 bg-red-50' : 'border-gray-300'
+            className={`enhanced-input w-full ${
+              fieldErrors.purchaseDate ? 'border-red-300 bg-red-50' : ''
             }`}
           />
           {fieldErrors.purchaseDate && (
@@ -294,11 +295,12 @@ const AddItemForm = ({ onItemAdded }) => {
         <button
           type="submit"
           disabled={loading || !isFormValid}
-          className={`w-full flex items-center justify-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white transition-colors ${
+          className={`enhanced-button w-full flex items-center justify-center ${
             loading || !isFormValid
-              ? 'bg-gray-400 cursor-not-allowed'
-              : 'bg-blue-600 hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2'
+              ? 'opacity-50 cursor-not-allowed'
+              : ''
           }`}
+          style={loading || !isFormValid ? {background: 'linear-gradient(45deg, #9ca3af, #6b7280)'} : {}}
         >
           {loading ? (
             <>

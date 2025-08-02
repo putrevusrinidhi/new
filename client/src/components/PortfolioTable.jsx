@@ -152,24 +152,24 @@ const PortfolioTable = ({ items = [], onItemDeleted }) => {
 
   return (
     <div className="space-y-6">
-      {/* Portfolio Overview Cards - HSBC Style */}
-      <div className="hsbc-card p-6">
-        <h2 className="banking-heading hsbc-text-primary">Portfolio Overview</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      {/* Portfolio Overview Cards - Enhanced HSBC Style */}
+      <div className="hsbc-card p-6 shadow-lg hover:shadow-xl transition-all duration-300">
+        <h2 className="banking-heading hsbc-text-primary text-xl font-semibold">Portfolio Overview</h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-4">
           {summaryCards.map((card, index) => (
-            <div key={index} className="hsbc-card p-4 hover:shadow-md transition-shadow duration-200">
+            <div key={index} className="hsbc-card p-5 hover:shadow-lg transition-all duration-300 transform hover:scale-105 border-l-4 border-red-600">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="banking-caption text-gray-600 mb-1">{card.title}</p>
-                  <p className="currency-large hsbc-text-primary">{card.value}</p>
+                  <p className="banking-caption text-gray-600 mb-2 font-medium">{card.title}</p>
+                  <p className="currency-large hsbc-text-primary text-2xl font-bold">{card.value}</p>
                 </div>
-                <div className="icon-lg text-gray-400">
+                <div className="icon-lg text-gray-500 p-3 bg-gray-50 rounded-full">
                   {card.icon}
                 </div>
               </div>
-              <div className="mt-3 h-2 bg-gray-100 rounded-full overflow-hidden">
+              <div className="mt-4 h-2 bg-gray-100 rounded-full overflow-hidden">
                 <div 
-                  className="h-full bg-red-600 rounded-full transition-all duration-300" 
+                  className="h-full bg-red-600 rounded-full transition-all duration-500" 
                   style={{width: `${70 + index * 10}%`}}
                 ></div>
               </div>
@@ -178,24 +178,24 @@ const PortfolioTable = ({ items = [], onItemDeleted }) => {
         </div>
       </div>
 
-      {/* Portfolio Holdings Table - HSBC Professional Style */}
-      <div className="hsbc-card">
-        <div className="p-6 border-b border-gray-200">
-          <h2 className="banking-heading">Portfolio Holdings</h2>
-          <p className="banking-caption">Manage your investment portfolio</p>
+      {/* Portfolio Holdings Table - Enhanced HSBC Professional Style */}
+      <div className="hsbc-card shadow-lg hover:shadow-xl transition-all duration-300">
+        <div className="p-6 border-b border-gray-200 bg-gray-50">
+          <h2 className="banking-heading text-xl font-semibold">Portfolio Holdings</h2>
+          <p className="banking-caption text-gray-600">Manage your investment portfolio</p>
         </div>
         
         <div className="overflow-x-auto">
-          <table className="banking-table">
+          <table className="banking-table w-full">
             <thead>
-              <tr>
-                <th className="banking-table th">Asset</th>
-                <th className="banking-table th">Type</th>
-                <th className="banking-table th">Quantity</th>
-                <th className="banking-table th">Price</th>
-                <th className="banking-table th">Total Value</th>
-                <th className="banking-table th">Purchase Date</th>
-                <th className="banking-table th">Actions</th>
+              <tr className="bg-gray-50">
+                <th className="banking-table th py-4 text-base">Asset</th>
+                <th className="banking-table th py-4 text-base">Type</th>
+                <th className="banking-table th py-4 text-base">Quantity</th>
+                <th className="banking-table th py-4 text-base">Price</th>
+                <th className="banking-table th py-4 text-base">Total Value</th>
+                <th className="banking-table th py-4 text-base">Purchase Date</th>
+                <th className="banking-table th py-4 text-base">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -204,11 +204,11 @@ const PortfolioTable = ({ items = [], onItemDeleted }) => {
                 const isEditing = editingId === item._id;
                 
                 return (
-                  <tr key={item._id || index} className="banking-table tr">
-                    <td className="banking-table td">
+                  <tr key={item._id || index} className="banking-table tr hover:bg-gray-50 transition-colors duration-200">
+                    <td className="banking-table td py-4">
                       <div className="flex items-center space-x-3">
-                        <div className="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center">
-                          <span className="text-sm">
+                        <div className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center shadow-sm hover:shadow-md transition-shadow duration-300">
+                          <span className="text-base">
                             {item.type === 'stock' && '📈'}
                             {item.type === 'bond' && '🏛️'}
                             {item.type === 'crypto' && '₿'}
@@ -223,71 +223,71 @@ const PortfolioTable = ({ items = [], onItemDeleted }) => {
                           {isEditing ? (
                             <input
                               type="text"
-                              className="hsbc-input text-sm p-1"
+                              className="hsbc-input text-base p-2 border-2 focus:border-red-500 focus:ring-2 focus:ring-red-200"
                               value={editData.name}
                               onChange={(e) => setEditData({ ...editData, name: e.target.value })}
                             />
                           ) : (
                             <div>
-                              <p className="banking-body font-semibold">{item.name || 'Unknown Asset'}</p>
+                              <p className="banking-body font-semibold text-base">{item.name || 'Unknown Asset'}</p>
                             </div>
                           )}
                         </div>
                       </div>
                     </td>
                     
-                    <td className="banking-table td">
-                      <span className="status-neutral">
+                    <td className="banking-table td py-4">
+                      <span className="status-neutral px-3 py-1 rounded-full text-sm font-medium">
                         {(item.type || 'N/A').replace('_', ' ').toUpperCase()}
                       </span>
                     </td>
                     
-                    <td className="banking-table td">
+                    <td className="banking-table td py-4">
                       {isEditing ? (
                         <input
                           type="number"
-                          className="hsbc-input text-sm p-1 w-20"
+                          className="hsbc-input text-base p-2 w-24 border-2 focus:border-red-500 focus:ring-2 focus:ring-red-200"
                           value={editData.quantity}
                           onChange={(e) => setEditData({ ...editData, quantity: e.target.value })}
                         />
                       ) : (
-                        <span className="banking-body font-medium">{item.quantity}</span>
+                        <span className="banking-body font-medium text-base">{item.quantity}</span>
                       )}
                     </td>
                     
-                    <td className="banking-table td">
+                    <td className="banking-table td py-4">
                       {isEditing ? (
                         <input
                           type="number"
-                          className="hsbc-input text-sm p-1 w-24"
+                          className="hsbc-input text-base p-2 w-28 border-2 focus:border-red-500 focus:ring-2 focus:ring-red-200"
                           value={editData.purchasePrice}
                           onChange={(e) => setEditData({ ...editData, purchasePrice: e.target.value })}
                         />
                       ) : (
-                        <span className="currency-amount">
+                        <span className="currency-amount text-base">
                           ${(item.purchasePrice || 0).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}
                         </span>
                       )}
                     </td>
                     
-                    <td className="banking-table td">
-                      <span className="currency-amount hsbc-text-primary font-semibold">
+                    <td className="banking-table td py-4">
+                      <span className="currency-amount hsbc-text-primary font-semibold text-base">
                         ${totalValue.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}
                       </span>
                     </td>
                     
-                    <td className="banking-table td">
-                      <span className="banking-caption">
+                    <td className="banking-table td py-4">
+                      <span className="banking-caption text-base">
                         {item.purchaseDate ? new Date(item.purchaseDate).toLocaleDateString() : 'N/A'}
                       </span>
                     </td>
                     
-                    <td className="banking-table td">
-                      <div className="flex items-center space-x-2">
+                    <td className="banking-table td py-4">
+                      <div className="flex items-center space-x-3">
                         {isEditing ? (
                           <button
                             onClick={() => handleSave(item._id)}
-                            className="hsbc-button hsbc-button-primary text-xs px-2 py-1"
+                            className="hsbc-button hsbc-button-primary text-sm px-3 py-2 hover:scale-105 transition-transform duration-300 shadow-sm hover:shadow-md"
                             disabled={loading}
                           >
                             {loading ? 'Saving...' : 'Save'}
@@ -295,14 +295,14 @@ const PortfolioTable = ({ items = [], onItemDeleted }) => {
                         ) : (
                           <button
                             onClick={() => handleEdit(item)}
-                            className="hsbc-button hsbc-button-secondary text-xs px-2 py-1"
+                            className="hsbc-button hsbc-button-secondary text-sm px-3 py-2 hover:scale-105 transition-transform duration-300 shadow-sm hover:shadow-md"
                           >
                             Edit
                           </button>
                         )}
                         <button
                           onClick={() => handleDelete(item._id)}
-                          className="hsbc-button bg-red-50 text-red-600 hover:bg-red-100 text-xs px-2 py-1"
+                          className="hsbc-button bg-red-50 text-red-600 hover:bg-red-100 text-sm px-3 py-2 hover:scale-105 transition-transform duration-300 shadow-sm hover:shadow-md"
                           disabled={loading}
                         >
                           Delete
@@ -316,10 +316,10 @@ const PortfolioTable = ({ items = [], onItemDeleted }) => {
           </table>
         </div>
         
-        {/* Add New Investment Button */}
-        <div className="p-6 border-t border-gray-200 bg-gray-50">
-          <button className="hsbc-button hsbc-button-primary">
-            <svg className="icon-sm mr-2" fill="currentColor" viewBox="0 0 20 20">
+        {/* Enhanced Add New Investment Button */}
+        <div className="p-8 border-t border-gray-200 bg-gray-50 hover:bg-gray-100 transition-colors duration-300">
+          <button className="hsbc-button hsbc-button-primary px-6 py-3 text-base font-medium hover:scale-105 transition-transform duration-300 shadow-md hover:shadow-lg flex items-center">
+            <svg className="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
               <path fillRule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clipRule="evenodd" />
             </svg>
             Add New Investment

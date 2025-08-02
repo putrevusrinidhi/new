@@ -2,7 +2,10 @@ import React, { useEffect, useState } from 'react';
 import AddItemForm from './components/AddItemForm';
 import PortfolioTable from './components/PortfolioTable';
 import PortfolioChart from './components/PortfolioChart';
+import EnhancedElements from './components/EnhancedElements';
 import { portfolioAPI } from './api';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 import './index.css';
 
 const App = () => {
@@ -29,6 +32,7 @@ const App = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 font-banking">
+      <ToastContainer position="top-right" autoClose={5000} hideProgressBar={false} newestOnTop closeOnClick rtl={false} pauseOnFocusLoss draggable pauseOnHover />
       {/* HSBC Header */}
       <header className="hsbc-header">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
@@ -80,16 +84,22 @@ const App = () => {
           </div>
         ) : (
           /* 2-Column Layout */
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            {/* Left Panel - Add Item Form */}
-            <div className="lg:col-span-4">
-              <AddItemForm onItemAdded={fetchPortfolioItems} />
-            </div>
+          <div className="space-y-8">
+            {/* Enhanced Elements Showcase */}
+            <EnhancedElements />
+            
+            {/* Portfolio Management */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+              {/* Left Panel - Add Item Form */}
+              <div className="lg:col-span-4">
+                <AddItemForm onItemAdded={fetchPortfolioItems} />
+              </div>
 
-            {/* Right Panel - Portfolio Overview */}
-            <div className="lg:col-span-8 space-y-6">
-              <PortfolioTable items={portfolioItems} onItemDeleted={fetchPortfolioItems} onItemUpdated={fetchPortfolioItems} />
-              <PortfolioChart items={portfolioItems} />
+              {/* Right Panel - Portfolio Overview */}
+              <div className="lg:col-span-8 space-y-6">
+                <PortfolioTable items={portfolioItems} onItemDeleted={fetchPortfolioItems} onItemUpdated={fetchPortfolioItems} />
+                <PortfolioChart items={portfolioItems} />
+              </div>
             </div>
           </div>
         )}
