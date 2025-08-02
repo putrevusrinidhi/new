@@ -34,12 +34,12 @@ const FuturisticDashboard = ({ portfolioItems }) => {
     datasets: [{
       label: 'Portfolio Growth',
       data: [65, 69, 80, 81, 76, 85],
-      borderColor: 'rgb(147, 51, 234)',
+      borderColor: 'rgba(147, 51, 234, 1)',
       backgroundColor: 'rgba(147, 51, 234, 0.1)',
       borderWidth: 3,
       fill: true,
       tension: 0.4,
-      pointBackgroundColor: '#9333ea',
+      pointBackgroundColor: 'rgba(147, 51, 234, 1)',
       pointBorderColor: '#ffffff',
       pointBorderWidth: 2,
       pointRadius: 6,
@@ -60,19 +60,19 @@ const FuturisticDashboard = ({ portfolioItems }) => {
         'rgba(147, 51, 234, 0.8)',
         'rgba(59, 130, 246, 0.8)',
         'rgba(16, 185, 129, 0.8)',
-        'rgba(245, 158, 11, 0.8)',
         'rgba(239, 68, 68, 0.8)',
-        'rgba(168, 85, 247, 0.8)',
-        'rgba(6, 182, 212, 0.8)'
+        'rgba(245, 158, 11, 0.8)',
+        'rgba(99, 102, 241, 0.8)',
+        'rgba(236, 72, 153, 0.8)'
       ],
       borderColor: [
         'rgba(147, 51, 234, 1)',
         'rgba(59, 130, 246, 1)',
         'rgba(16, 185, 129, 1)',
-        'rgba(245, 158, 11, 1)',
         'rgba(239, 68, 68, 1)',
-        'rgba(168, 85, 247, 1)',
-        'rgba(6, 182, 212, 1)'
+        'rgba(245, 158, 11, 1)',
+        'rgba(99, 102, 241, 1)',
+        'rgba(236, 72, 153, 1)'
       ],
       borderWidth: 2,
       hoverBorderWidth: 4,
@@ -116,7 +116,7 @@ const FuturisticDashboard = ({ portfolioItems }) => {
         { title: 'Monthly Return', value: '+8.4%', change: '+1.2%', color: 'text-green-400' },
         { title: 'YTD Return', value: '+24.7%', change: '+3.1%', color: 'text-green-400' },
         { title: 'Best Performer', value: `$${highestValue.toFixed(2)}`, change: '+15.2%', color: 'text-green-400' },
-        { title: 'Risk Score', value: '7.2/10', change: 'Moderate', color: 'text-yellow-400' }
+        { title: 'Risk Score', value: '7.2/10', change: 'Moderate', color: 'text-red-400' }
       ]
     },
     {
@@ -125,7 +125,7 @@ const FuturisticDashboard = ({ portfolioItems }) => {
       icon: '🧠',
       cards: [
         { title: 'Sharpe Ratio', value: '1.45', change: 'Excellent', color: 'text-green-400' },
-        { title: 'Beta', value: '0.89', change: 'Low Risk', color: 'text-blue-400' },
+        { title: 'Beta', value: '0.89', change: 'Low Risk', color: 'text-purple-400' },
         { title: 'Alpha', value: '2.3%', change: 'Outperforming', color: 'text-green-400' },
         { title: 'Max Drawdown', value: '-8.2%', change: 'Good', color: 'text-yellow-400' }
       ]
@@ -140,17 +140,17 @@ const FuturisticDashboard = ({ portfolioItems }) => {
         display: true,
         position: 'top',
         labels: {
-          color: '#e5e7eb',
+          color: '#9ca3af',
           font: { size: 12 },
           usePointStyle: true,
           padding: 20
         }
       },
       tooltip: {
-        backgroundColor: 'rgba(0, 0, 0, 0.8)',
-        titleColor: '#ffffff',
-        bodyColor: '#e5e7eb',
-        borderColor: '#6366f1',
+        backgroundColor: 'rgba(17, 24, 39, 0.8)',
+        titleColor: '#f3f4f6',
+        bodyColor: '#d1d5db',
+        borderColor: 'rgba(147, 51, 234, 0.8)',
         borderWidth: 1,
         cornerRadius: 8
       }
@@ -217,38 +217,25 @@ const FuturisticDashboard = ({ portfolioItems }) => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-purple-900 p-6 relative overflow-hidden">
-      {/* Matrix Background */}
+    <div className="min-h-screen bg-gradient-to-b from-black via-gray-900 to-purple-900 p-6 relative overflow-hidden">
+      {/* Matrix Rain Background */}
       <MatrixRain />
       
-      {/* Cyber Grid Background */}
-      <div className="fixed inset-0 cyber-grid opacity-10 z-0" />
+      {/* Futuristic Grid Overlay */}
+      <div className="fixed inset-0 bg-grid-pattern opacity-10 z-0" />
       
-      {/* Holographic Corner Elements */}
-      <div className="fixed top-0 left-0 w-32 h-32 border-t-4 border-l-4 border-cyan-400 opacity-60 z-10" />
-      <div className="fixed top-0 right-0 w-32 h-32 border-t-4 border-r-4 border-cyan-400 opacity-60 z-10" />
-      <div className="fixed bottom-0 left-0 w-32 h-32 border-b-4 border-l-4 border-cyan-400 opacity-60 z-10" />
-      <div className="fixed bottom-0 right-0 w-32 h-32 border-b-4 border-r-4 border-cyan-400 opacity-60 z-10" />
-      
-      {/* Scanning Lines */}
-      <div className="fixed top-0 left-0 w-full h-full pointer-events-none z-10">
-        <div className="absolute top-1/4 left-0 w-full h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-60 animate-pulse" />
-        <div className="absolute top-2/4 left-0 w-full h-px bg-gradient-to-r from-transparent via-purple-400 to-transparent opacity-60 animate-pulse" style={{ animationDelay: '1s' }} />
-        <div className="absolute top-3/4 left-0 w-full h-px bg-gradient-to-r from-transparent via-pink-400 to-transparent opacity-60 animate-pulse" style={{ animationDelay: '2s' }} />
-      </div>
+      {/* Glowing Orbs */}
+      <div className="fixed top-1/4 left-1/4 w-32 h-32 rounded-full bg-purple-500 filter blur-3xl opacity-20 animate-pulse z-0" />
+      <div className="fixed bottom-1/4 right-1/4 w-40 h-40 rounded-full bg-blue-500 filter blur-3xl opacity-10 animate-pulse z-0" style={{ animationDelay: '2s' }} />
+      <div className="fixed top-3/4 right-1/3 w-24 h-24 rounded-full bg-pink-500 filter blur-3xl opacity-15 animate-pulse z-0" style={{ animationDelay: '3s' }} />
       {/* Header */}
       <div className="mb-8">
         <div className="flex items-center justify-between mb-6">
-          <div className="flex items-center space-x-4">
-            <div className="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl flex items-center justify-center">
-              <span className="text-2xl">🚀</span>
-            </div>
-            <div>
-              <h1 className="text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
-                Futuristic Portfolio Dashboard
-              </h1>
-              <p className="text-gray-400">Advanced AI-Powered Investment Analytics</p>
-            </div>
+          <div>
+            <h1 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600">
+              FUTURISTIC PORTFOLIO
+            </h1>
+            <p className="text-gray-400">Advanced Investment Analytics</p>
           </div>
           <div className="flex items-center space-x-4">
             <div className="bg-gray-800/50 backdrop-blur-sm rounded-lg px-4 py-2 border border-gray-700">
@@ -392,9 +379,9 @@ const FuturisticDashboard = ({ portfolioItems }) => {
                 { label: 'Market Sentiment', value: 'Bullish', color: 'text-green-400' },
                 { label: 'Volatility Index', value: 'Low', color: 'text-blue-400' },
                 { label: 'Correlation Risk', value: 'Medium', color: 'text-yellow-400' },
-                { label: 'Sector Rotation', value: 'Tech Heavy', color: 'text-purple-400' }
+                { label: 'Sector Rotation', value: 'Tech Heavy', color: 'text-red-400' }
               ].map((insight, index) => (
-                <div key={index} className="flex items-center justify-between p-3 bg-gray-700/30 rounded-lg">
+                <div key={index} className="flex items-center justify-between p-3 bg-gray-700/50 rounded-lg">
                   <span className="text-gray-300">{insight.label}</span>
                   <span className={`font-semibold ${insight.color}`}>{insight.value}</span>
                 </div>
@@ -411,7 +398,7 @@ const FuturisticDashboard = ({ portfolioItems }) => {
                 { type: 'HOLD', asset: 'Gold', confidence: '73%', color: 'text-yellow-400' },
                 { type: 'SELL', asset: 'Oil Stocks', confidence: '91%', color: 'text-red-400' }
               ].map((rec, index) => (
-                <div key={index} className="p-3 bg-gray-700/30 rounded-lg">
+                <div key={index} className="p-3 bg-gray-700/50 rounded-lg">
                   <div className="flex items-center justify-between mb-2">
                     <span className={`font-bold ${rec.color}`}>{rec.type}</span>
                     <span className="text-gray-400 text-sm">{rec.confidence}</span>
@@ -425,11 +412,11 @@ const FuturisticDashboard = ({ portfolioItems }) => {
       </div>
 
       {/* Floating Action Button */}
-      <div className="fixed bottom-8 right-8">
-        <button className="w-16 h-16 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full shadow-lg hover:shadow-xl transform hover:scale-110 transition-all duration-300 flex items-center justify-center">
-          <span className="text-2xl text-white">+</span>
-        </button>
-      </div>
+      <button className="fixed bottom-8 right-8 w-14 h-14 rounded-full bg-gradient-to-r from-purple-600 to-pink-500 text-white flex items-center justify-center shadow-lg hover:from-purple-700 hover:to-pink-600 transition-all duration-300">
+        <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+        </svg>
+      </button>
     </div>
   );
 };

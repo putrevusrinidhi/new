@@ -8,6 +8,60 @@ const router = express.Router();
 const dbName = process.env.MONGODB_DB_NAME || 'portfolioManagement';
 const collectionName = 'portfolioItems';
 
+// Temporary in-memory storage for demo purposes
+let portfolioData = [
+  {
+    _id: new ObjectId(),
+    name: 'Apple Inc (AAPL)',
+    type: 'stock',
+    quantity: 100,
+    purchasePrice: 150.25,
+    purchaseDate: new Date('2024-01-15'),
+    createdAt: new Date(),
+    updatedAt: new Date()
+  },
+  {
+    _id: new ObjectId(),
+    name: 'Microsoft Corporation (MSFT)',
+    type: 'stock',
+    quantity: 50,
+    purchasePrice: 375.80,
+    purchaseDate: new Date('2024-02-10'),
+    createdAt: new Date(),
+    updatedAt: new Date()
+  },
+  {
+    _id: new ObjectId(),
+    name: 'Tesla Inc (TSLA)',
+    type: 'stock',
+    quantity: 25,
+    purchasePrice: 220.15,
+    purchaseDate: new Date('2024-03-05'),
+    createdAt: new Date(),
+    updatedAt: new Date()
+  },
+  {
+    _id: new ObjectId(),
+    name: 'Vanguard S&P 500 ETF',
+    type: 'etf',
+    quantity: 200,
+    purchasePrice: 425.50,
+    purchaseDate: new Date('2024-01-20'),
+    createdAt: new Date(),
+    updatedAt: new Date()
+  },
+  {
+    _id: new ObjectId(),
+    name: 'Bitcoin',
+    type: 'crypto',
+    quantity: 0.5,
+    purchasePrice: 45000.00,
+    purchaseDate: new Date('2024-02-15'),
+    createdAt: new Date(),
+    updatedAt: new Date()
+  }
+];
+
 // Validation schema for portfolio items
 const portfolioItemSchema = Joi.object({
   name: Joi.string().min(1).max(100).required(),
@@ -20,10 +74,8 @@ const portfolioItemSchema = Joi.object({
 // GET /api/v1/portfolio - Get all portfolio items
 router.get('/', async (req, res) => {
   try {
-    const db = client.db(dbName);
-    const collection = db.collection(collectionName);
-    
-    const portfolioItems = await collection.find({}).sort({ createdAt: -1 }).toArray();
+    // Use in-memory data for demo
+    const portfolioItems = [...portfolioData].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
     
     res.json({
       success: true,

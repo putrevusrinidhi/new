@@ -86,8 +86,8 @@ process.on('SIGINT', async () => {
 // Start server
 async function startServer() {
   try {
-    // Connect to MongoDB
-    await connectToDatabase();
+    // Skip MongoDB connection for demo purposes
+    console.log('⚠️ Skipping MongoDB connection for demo - using in-memory data');
     
     // Start Express server
     app.listen(PORT, () => {

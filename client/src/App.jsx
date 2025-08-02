@@ -172,43 +172,46 @@ const App = () => {
           pauseOnFocusLoss
           draggable
           pauseOnHover
-          theme="dark"
+          theme="light"
         />
       </>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 relative overflow-hidden">
+    <div className="min-h-screen bg-white relative overflow-hidden">
       {/* View Toggle */}
       <div className="fixed top-4 right-4 z-50">
         <button
           onClick={() => setViewMode(viewMode === 'futuristic' ? 'classic' : 'futuristic')}
-          className="bg-white/10 backdrop-blur-sm border border-white/20 text-white px-4 py-2 rounded-full hover:bg-white/20 transition-all duration-300 flex items-center space-x-2"
+          className="bg-red-600 text-white px-4 py-2 rounded-full hover:bg-red-700 transition-all duration-300 flex items-center space-x-2 shadow-md"
         >
           <span>{viewMode === 'futuristic' ? '📊' : '🚀'}</span>
-          <span>{viewMode === 'futuristic' ? 'Classic View' : 'Futuristic View'}</span>
+          <span>{viewMode === 'futuristic' ? 'Classic View' : 'HSBC Dashboard'}</span>
         </button>
       </div>
       
-      {/* Animated Background */}
-      <div className="absolute inset-0 opacity-20">
-        <div className="absolute top-0 -left-4 w-72 h-72 bg-purple-300 rounded-full mix-blend-multiply filter blur-xl animate-pulse"></div>
-        <div className="absolute top-0 -right-4 w-72 h-72 bg-yellow-300 rounded-full mix-blend-multiply filter blur-xl animate-pulse animation-delay-2000"></div>
-        <div className="absolute -bottom-8 left-20 w-72 h-72 bg-pink-300 rounded-full mix-blend-multiply filter blur-xl animate-pulse animation-delay-4000"></div>
+      {/* Subtle Background */}
+      <div className="absolute inset-0 opacity-10">
+        <div className="absolute top-0 -left-4 w-72 h-72 bg-red-300 rounded-full mix-blend-multiply filter blur-xl animate-pulse"></div>
+        <div className="absolute top-0 -right-4 w-72 h-72 bg-gray-300 rounded-full mix-blend-multiply filter blur-xl animate-pulse animation-delay-2000"></div>
+        <div className="absolute -bottom-8 left-20 w-72 h-72 bg-red-200 rounded-full mix-blend-multiply filter blur-xl animate-pulse animation-delay-4000"></div>
       </div>
       <div className="max-w-7xl mx-auto py-10 px-4 relative z-10">
         <div className="text-center mb-10 transform hover:scale-105 transition-transform duration-300">
-          <h1 className="text-6xl font-extrabold bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent mb-4 animate-pulse">
-            🚀 FUTURISTIC PORTFOLIO
+          <div className="flex justify-center mb-4">
+            <img src="/hsbc-logo.svg" alt="HSBC Logo" className="h-20 w-20" />
+          </div>
+          <h1 className="text-5xl font-bold text-red-600 mb-4">
+            Portfolio Management
           </h1>
-          <p className="text-xl text-gray-200 max-w-2xl mx-auto backdrop-blur-sm bg-white/10 rounded-full py-2 px-6 border border-white/20">
-            Next-Gen Investment Tracking with AI-Powered Insights ✨
+          <p className="text-xl text-gray-700 max-w-2xl mx-auto py-2 px-6">
+            Advanced Investment Tracking with AI-Powered Insights
           </p>
         </div>
       <AddItemForm onItemAdded={fetchPortfolioItems} />
       {error && (
-        <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+        <div className="bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded-lg shadow-sm mb-4">
           {error}
         </div>
       )}
